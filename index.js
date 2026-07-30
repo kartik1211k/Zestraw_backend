@@ -37,6 +37,9 @@ app.use('/api/products', require('./routes/productRoutes'));
 // Order Routes
 app.use('/api/orders', require('./routes/orderRoutes'));
 
+// Public Impact Routes
+app.use('/api/impact', require('./routes/impactRoutes'));
+
 // Health Check Route
 app.get('/', (req, res) => {
     res.send('Everthing is ok');
