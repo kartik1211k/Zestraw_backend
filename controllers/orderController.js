@@ -15,7 +15,7 @@ exports.addOrderItems = async (req, res) => {
         } = req.body;
 
         if (!orderItems || orderItems.length === 0) {
-            return res.status(400).json({ success: false, error: 'No order items' });
+            return res.status(400).json({ success: false, error: req.t('order.noItems') });
         } else {
             const order = new Order({
                 user: req.user._id,
@@ -56,7 +56,7 @@ exports.getOrderById = async (req, res) => {
                 data: order
             });
         } else {
-            res.status(404).json({ success: false, error: 'Order not found' });
+            res.status(404).json({ success: false, error: req.t('order.notFound') });
         }
     } catch (error) {
         console.error('Get order error:', error);
@@ -114,7 +114,7 @@ exports.updateOrderStatus = async (req, res) => {
         const order = await Order.findById(req.params.id);
 
         if (!order) {
-            return res.status(404).json({ success: false, error: 'Order not found' });
+            return res.status(404).json({ success: false, error: req.t('order.notFound') });
         }
 
         order.status = req.body.status || order.status;

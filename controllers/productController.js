@@ -15,7 +15,7 @@ exports.getAllProducts = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            error: 'Server Error'
+            error: req.t('common.serverError')
         });
     }
 };
@@ -30,7 +30,7 @@ exports.getProductById = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                error: 'Product not found'
+                error: req.t('product.notFound')
             });
         }
 
@@ -41,7 +41,7 @@ exports.getProductById = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            error: 'Server Error'
+            error: req.t('common.serverError')
         });
     }
 };

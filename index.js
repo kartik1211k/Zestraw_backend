@@ -4,6 +4,8 @@ const cors = require('cors');
 const morgan = require('morgan');
 const connectDB = require('./config/db');
 const colors = require('colors');
+const language = require('./middleware/language');
+const { SUPPORTED_LANGUAGES } = require('./utils/i18n');
 
 // Load env vars
 dotenv.config();
@@ -21,6 +23,9 @@ const options = {
     origin: '*',
 }
 app.use(cors(options));
+
+// Resolve request language and attach req.t translator
+app.use(language);
 
 // Dev logging middleware
 if (process.env.NODE_ENV === 'development') {
@@ -40,9 +45,18 @@ app.use('/api/orders', require('./routes/orderRoutes'));
 // Public Impact Routes
 app.use('/api/impact', require('./routes/impactRoutes'));
 
+// Supported Languages Route
+app.get('/api/languages', (req, res) => {
+    res.status(200).json({
+        success: true,
+        current: req.language,
+        supported: SUPPORTED_LANGUAGES
+    });
+});
+
 // Health Check Route
 app.get('/', (req, res) => {
-    res.send('Everthing is ok');
+    res.send(req.t('health.ok'));
 });
 
 const PORT = process.env.PORT || 8000;
