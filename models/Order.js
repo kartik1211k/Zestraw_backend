@@ -19,6 +19,10 @@ const orderSchema = new mongoose.Schema({
             },
             size: {
                 type: String
+            },
+            weight: {
+                type: Number,
+                required: true
             }
         }
     ],

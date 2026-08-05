@@ -27,18 +27,16 @@ exports.getImpactStats = async (req, res) => {
             });
         });
 
-        // Dashboard metrics are in grams and pieces. Convert them for the
-        // public Impact page: grams -> kilograms, pieces -> millions.
+        // Dashboard metrics are in grams and pieces. Convert grams -> kilograms.
         const totalParaliUsed = totalParaliGrams / 1000;
         const totalCo2EmissionsSaved = (totalParaliGrams * 1.5) / 1000;
-        const plasticPlatesReplaced = totalPlasticPieces / 1000000;
 
         res.status(200).json({
             success: true,
             data: {
                 totalCo2EmissionsSaved: Number(totalCo2EmissionsSaved.toFixed(3)),
                 totalParaliUsed: Number(totalParaliUsed.toFixed(3)),
-                plasticPlatesReplaced: Number(plasticPlatesReplaced.toFixed(6))
+                plasticPlatesReplaced: totalPlasticPieces
             }
         });
     } catch (error) {
