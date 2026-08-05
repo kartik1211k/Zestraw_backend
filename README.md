@@ -57,4 +57,3 @@ npm run dev
 ```
 
 Set the environment variables in a `.env` file (`MONGO_URI`, `JWT_SECRET`, `FRONTEND_URL`, email credentials and `PORT`).
-```
