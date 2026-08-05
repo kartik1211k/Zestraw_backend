@@ -1,0 +1,55 @@
+{
+  "health": {
+    "ok": "Tout fonctionne correctement"
+  },
+  "common": {
+    "serverError": "Erreur du serveur"
+  },
+  "fields": {
+    "phoneNumber": "Numéro de téléphone",
+    "email": "Courriel"
+  },
+  "validation": {
+    "missingRegisterFields": "Veuillez fournir tous les champs obligatoires (Nom, Numéro de téléphone, Mot de passe, Type de compte)"
+  },
+  "auth": {
+    "fieldExists": "{{field}} existe déjà",
+    "accountCreated": "Compte créé avec succès",
+    "provideIdentifierPassword": "Veuillez fournir un courriel ou un téléphone et un mot de passe",
+    "userNotRegistered": "L'utilisateur n'est pas inscrit",
+    "invalidCredentials": "Identifiants invalides",
+    "provideEmail": "Veuillez fournir un courriel",
+    "userNotFoundByEmail": "Aucun utilisateur n'existe avec ce courriel",
+    "provideNewPassword": "Veuillez fournir un nouveau mot de passe",
+    "invalidResetToken": "Jeton de réinitialisation invalide",
+    "resetTokenExpired": "Le jeton de réinitialisation a expiré",
+    "passwordResetSuccess": "Mot de passe réinitialisé avec succès",
+    "provideCurrentNewPassword": "Veuillez fournir le mot de passe actuel et le nouveau",
+    "userNotFound": "Utilisateur introuvable",
+    "incorrectCurrentPassword": "Le mot de passe actuel est incorrect",
+    "passwordUpdated": "Mot de passe mis à jour avec succès",
+    "notAuthorized": "Vous n'êtes pas autorisé à accéder à cette route"
+  },
+  "order": {
+    "noItems": "Aucun article dans la commande",
+    "notFound": "Commande introuvable"
+  },
+  "product": {
+    "notFound": "Produit introuvable"
+  },
+  "email": {
+    "sent": "Courriel envoyé avec succès",
+    "couldNotSend": "Le courriel n'a pas pu être envoyé",
+    "resetSubject": "Réinitialisez votre mot de passe Zestraw",
+    "resetTitle": "Mise à jour de sécurité",
+    "resetGreeting": "Bonjour {{name}},",
+    "resetBody": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte Zestraw. Pour sécuriser votre compte et définir un nouveau mot de passe, veuillez cliquer sur le bouton suivant.",
+    "resetButton": "Réinitialiser le mot de passe",
+    "resetExpiry": "Ce lien expirera dans 1 heure. Si vous n'avez pas demandé ce changement, vous pouvez ignorer ce courriel en toute sécurité.",
+    "footerHelp": "Besoin d'aide ? Contactez notre équipe d'assistance ou répondez à ce courriel.",
+    "footerRights": "© {{year}} Zestraw Sustainable Living. Tous droits réservés.",
+    "footerTagline": "À base de paille de riz • Biodégradable • Durable",
+    "footerFallback": "Si le bouton ne fonctionne pas, copiez et collez cette URL dans votre navigateur :",
+    "resetText": "Bonjour {{name}},\n\nVous recevez ce courriel car vous ou quelqu'un d'autre avez demandé la réinitialisation du mot de passe de votre compte Zestraw.\n\nVeuillez visiter le lien suivant :\n\n{{url}}\n\nSi vous n'avez pas fait cette demande, ignorez ce courriel et votre mot de passe restera inchangé."
+  }
+}

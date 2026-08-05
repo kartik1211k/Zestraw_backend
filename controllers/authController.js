@@ -12,7 +12,7 @@ exports.register = async (req, res, next) => {
 
         // Validation - Email is optional, Phone is mandatory
         if (!fullName || !password || !accountType || !phoneNumber) {
-            return res.status(400).json({ success: false, error: 'Please provide all required fields (Name, Phone Number, Password, Account Type)' });
+            return res.status(400).json({ success: false, error: req.t('validation.missingRegisterFields') });
         }
 
         // Check if user already exists (Phone is mandatory, Email is checked only if provided)
@@ -24,8 +24,8 @@ exports.register = async (req, res, next) => {
         const userExists = await User.findOne(query);
 
         if (userExists) {
-            const field = userExists.phoneNumber === phoneNumber ? 'Phone number' : 'Email';
-            return res.status(409).json({ success: false, error: `${field} already exists` });
+            const field = userExists.phoneNumber === phoneNumber ? req.t('fields.phoneNumber') : req.t('fields.email');
+            return res.status(409).json({ success: false, error: req.t('auth.fieldExists', { field }) });
         }
 
         // Create user
@@ -39,7 +39,7 @@ exports.register = async (req, res, next) => {
 
         res.status(201).json({
             success: true,
-            message: "Account created successfully"
+            message: req.t('auth.accountCreated')
         });
     } catch (error) {
         console.error('Register error:', error);
@@ -59,7 +59,7 @@ exports.login = async (req, res, next) => {
 
         // Validate identifier & password
         if (!identifier || !password) {
-            return res.status(400).json({ success: false, error: 'Please provide an email/phone and password' });
+            return res.status(400).json({ success: false, error: req.t('auth.provideIdentifierPassword') });
         }
 
         // Check for user (Email or Phone)
@@ -71,14 +71,14 @@ exports.login = async (req, res, next) => {
         }).select('+password');
 
         if (!user) {
-            return res.status(404).json({ success: false, error: 'User is not registered' });
+            return res.status(404).json({ success: false, error: req.t('auth.userNotRegistered') });
         }
 
         // Check if password matches
         const isMatch = await user.matchPassword(password);
 
         if (!isMatch) {
-            return res.status(401).json({ success: false, error: 'Invalid credentials' });
+            return res.status(401).json({ success: false, error: req.t('auth.invalidCredentials') });
         }
 
         // Create token
@@ -112,13 +112,13 @@ exports.forgotPassword = async (req, res, next) => {
         const { email } = req.body;
 
         if (!email) {
-            return res.status(400).json({ success: false, error: 'Please provide an email' });
+            return res.status(400).json({ success: false, error: req.t('auth.provideEmail') });
         }
 
         const user = await User.findOne({ email });
 
         if (!user) {
-            return res.status(404).json({ success: false, error: 'User does not exist with this email' });
+            return res.status(404).json({ success: false, error: req.t('auth.userNotFoundByEmail') });
         }
 
         // Get reset token
@@ -222,27 +222,26 @@ exports.forgotPassword = async (req, res, next) => {
                         <h1 class="logo-text">ZESTRAW</h1>
                     </div>
                     <div class="content">
-                        <h2 class="title">Security Update</h2>
-                        <p class="greeting">Hello ${user.fullName},</p>
+                        <h2 class="title">${req.t('email.resetTitle')}</h2>
+                        <p class="greeting">${req.t('email.resetGreeting', { name: user.fullName })}</p>
                         <p class="message">
-                            We received a request to reset the password for your Zestraw account. 
-                            To secure your account and set a new password, please click the button below.
+                            ${req.t('email.resetBody')}
                         </p>
                         <div class="button-container">
-                            <a href="${resetUrl}" class="button">Reset Password</a>
+                            <a href="${resetUrl}" class="button">${req.t('email.resetButton')}</a>
                         </div>
                         <p class="footer-text" style="margin-top: 20px;">
-                            This link will expire in 1 hour. If you didn't request this change, you can safely ignore this email.
+                            ${req.t('email.resetExpiry')}
                         </p>
                     </div>
                     <div class="footer">
                         <p class="footer-text">
-                            <strong>Need help?</strong> Contact our support team or reply to this email.<br><br>
-                            &copy; ${new Date().getFullYear()} Zestraw Sustainable Living. All rights reserved.<br>
-                            Rice Straw Based • Biodegradable • Sustainable
+                            ${req.t('email.footerHelp')}<br><br>
+                            ${req.t('email.footerRights', { year: new Date().getFullYear() })}<br>
+                            ${req.t('email.footerTagline')}
                         </p>
                         <p class="footer-text" style="margin-top: 20px; font-size: 11px;">
-                            If the button doesn't work, copy and paste this URL into your browser:<br>
+                            ${req.t('email.footerFallback')}<br>
                             <span class="link-fallback">${resetUrl}</span>
                         </p>
                     </div>
@@ -251,23 +250,23 @@ exports.forgotPassword = async (req, res, next) => {
             </html>
         `;
 
-        const textContent = `Hello ${user.fullName},\n\nYou are receiving this email because you (or someone else) has requested the reset of a password for your Zestraw account.\n\nPlease link to: \n\n ${resetUrl}\n\nIf you did not request this, please ignore this email and your password will remain unchanged.`;
+        const textContent = req.t('email.resetText', { name: user.fullName, url: resetUrl });
 
         try {
             await sendEmail({
                 email: user.email,
-                subject: 'Reset Your Zestraw Password',
+                subject: req.t('email.resetSubject'),
                 message: textContent,
                 html: htmlContent
             });
 
-            res.status(200).json({ success: true, data: 'Email sent successfully' });
+            res.status(200).json({ success: true, data: req.t('email.sent') });
         } catch (err) {
             console.error('Email send error:', err);
             user.resetPasswordToken = undefined;
             user.resetPasswordExpire = undefined;
 
-            return res.status(500).json({ success: false, error: 'Email could not be sent' });
+            return res.status(500).json({ success: false, error: req.t('email.couldNotSend') });
         }
     } catch (error) {
         console.error('Forgot password error:', error);
@@ -283,7 +282,7 @@ exports.resetPassword = async (req, res, next) => {
         const { password } = req.body;
 
         if (!password) {
-            return res.status(400).json({ success: false, error: 'Please provide a new password' });
+            return res.status(400).json({ success: false, error: req.t('auth.provideNewPassword') });
         }
 
         // Get hashed token
@@ -294,11 +293,11 @@ exports.resetPassword = async (req, res, next) => {
         });
 
         if (!user) {
-            return res.status(400).json({ success: false, error: 'Invalid reset token' });
+            return res.status(400).json({ success: false, error: req.t('auth.invalidResetToken') });
         }
 
         if (user.resetPasswordExpire < Date.now()) {
-            return res.status(400).json({ success: false, error: 'Reset token expired' });
+            return res.status(400).json({ success: false, error: req.t('auth.resetTokenExpired') });
         }
 
         // Set new password
@@ -309,7 +308,7 @@ exports.resetPassword = async (req, res, next) => {
 
         res.status(200).json({
             success: true,
-            data: 'Password reset successfully'
+            data: req.t('auth.passwordResetSuccess')
         });
     } catch (error) {
         console.error('Reset password error:', error);
@@ -325,19 +324,19 @@ exports.updatePassword = async (req, res, next) => {
         const { currentPassword, newPassword } = req.body;
 
         if (!currentPassword || !newPassword) {
-            return res.status(400).json({ success: false, error: 'Please provide current and new passwords' });
+            return res.status(400).json({ success: false, error: req.t('auth.provideCurrentNewPassword') });
         }
 
         const user = await User.findById(req.user.id).select('+password');
 
         if (!user) {
-            return res.status(404).json({ success: false, error: 'User not found' });
+            return res.status(404).json({ success: false, error: req.t('auth.userNotFound') });
         }
 
         // Check current password
         const isMatch = await user.matchPassword(currentPassword);
         if (!isMatch) {
-            return res.status(401).json({ success: false, error: 'Incorrect current password' });
+            return res.status(401).json({ success: false, error: req.t('auth.incorrectCurrentPassword') });
         }
 
         // Set new password
@@ -346,7 +345,7 @@ exports.updatePassword = async (req, res, next) => {
 
         res.status(200).json({
             success: true,
-            message: 'Password updated successfully'
+            message: req.t('auth.passwordUpdated')
         });
     } catch (error) {
         console.error('Update password error:', error);

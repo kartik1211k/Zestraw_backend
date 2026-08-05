@@ -12,7 +12,7 @@ exports.protect = async (req, res, next) => {
     }
 
     if (!token) {
-        return res.status(401).json({ success: false, error: 'Not authorized to access this route' });
+        return res.status(401).json({ success: false, error: req.t('auth.notAuthorized') });
     }
 
     try {
@@ -20,11 +20,11 @@ exports.protect = async (req, res, next) => {
         req.user = await User.findById(decoded.id);
 
         if (!req.user) {
-            return res.status(401).json({ success: false, error: 'User not found' });
+            return res.status(401).json({ success: false, error: req.t('auth.userNotFound') });
         }
 
         next();
     } catch (err) {
-        return res.status(401).json({ success: false, error: 'Not authorized to access this route' });
+        return res.status(401).json({ success: false, error: req.t('auth.notAuthorized') });
     }
 };

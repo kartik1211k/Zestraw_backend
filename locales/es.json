@@ -1,0 +1,55 @@
+{
+  "health": {
+    "ok": "Todo está bien"
+  },
+  "common": {
+    "serverError": "Error del servidor"
+  },
+  "fields": {
+    "phoneNumber": "Número de teléfono",
+    "email": "Correo electrónico"
+  },
+  "validation": {
+    "missingRegisterFields": "Proporcione todos los campos obligatorios (Nombre, Número de teléfono, Contraseña, Tipo de cuenta)"
+  },
+  "auth": {
+    "fieldExists": "{{field}} ya existe",
+    "accountCreated": "Cuenta creada correctamente",
+    "provideIdentifierPassword": "Proporcione un correo o teléfono y una contraseña",
+    "userNotRegistered": "El usuario no está registrado",
+    "invalidCredentials": "Credenciales inválidas",
+    "provideEmail": "Proporcione un correo electrónico",
+    "userNotFoundByEmail": "No existe ningún usuario con este correo electrónico",
+    "provideNewPassword": "Proporcione una nueva contraseña",
+    "invalidResetToken": "Token de restablecimiento inválido",
+    "resetTokenExpired": "El token de restablecimiento ha expirado",
+    "passwordResetSuccess": "Contraseña restablecida correctamente",
+    "provideCurrentNewPassword": "Proporcione la contraseña actual y la nueva",
+    "userNotFound": "Usuario no encontrado",
+    "incorrectCurrentPassword": "La contraseña actual es incorrecta",
+    "passwordUpdated": "Contraseña actualizada correctamente",
+    "notAuthorized": "No está autorizado para acceder a esta ruta"
+  },
+  "order": {
+    "noItems": "No hay artículos en el pedido",
+    "notFound": "Pedido no encontrado"
+  },
+  "product": {
+    "notFound": "Producto no encontrado"
+  },
+  "email": {
+    "sent": "Correo enviado correctamente",
+    "couldNotSend": "No se pudo enviar el correo",
+    "resetSubject": "Restablece tu contraseña de Zestraw",
+    "resetTitle": "Actualización de seguridad",
+    "resetGreeting": "Hola {{name}},",
+    "resetBody": "Recibimos una solicitud para restablecer la contraseña de tu cuenta de Zestraw. Para proteger tu cuenta y establecer una nueva contraseña, haz clic en el botón de abajo.",
+    "resetButton": "Restablecer contraseña",
+    "resetExpiry": "Este enlace caducará en 1 hora. Si no solicitaste este cambio, puedes ignorar este correo con tranquilidad.",
+    "footerHelp": "¿Necesitas ayuda? Contacta a nuestro equipo de soporte o responde a este correo.",
+    "footerRights": "© {{year}} Zestraw Sustainable Living. Todos los derechos reservados.",
+    "footerTagline": "A base de paja de arroz • Biodegradable • Sostenible",
+    "footerFallback": "Si el botón no funciona, copia y pega esta URL en tu navegador:",
+    "resetText": "Hola {{name}},\n\nRecibes este correo porque tú u otra persona solicitó restablecer la contraseña de tu cuenta de Zestraw.\n\nVisita el siguiente enlace:\n\n{{url}}\n\nSi no lo solicitaste, ignora este correo y tu contraseña permanecerá sin cambios."
+  }
+}
